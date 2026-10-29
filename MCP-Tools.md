@@ -17,6 +17,10 @@
 [Luna Lumia](https://github.com/pranjallk1995/Luna_Lumia) reads the same status from `GET /api/playback?output=0`
 (`output=0` skips asking Windows for its current speaker) to light the room for each
 track's mood, for example soft light blues with slow fades for a loop of sleep tracks.
+For beat pulses it also reads `started_at`, the Unix time of the playing track's second 0,
+and `GET /api/tracks/{name}/beats`: the beat times (seconds) and strengths (0-1) of the
+whole track, which librosa works out the first time a track is asked for (about two
+seconds) and the `track_beats` table keeps by file content.
 
 The MCP container plays through the host's PulseAudio (or PipeWire) server, whose
 socket `PULSE_SOCKET` mounts into it. On Linux, set it to `/run/user/1000/pulse/native`

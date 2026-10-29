@@ -19,6 +19,7 @@ Create a private `.env` from `.env.example`:
 ```dotenv
 POSTGRES_PASSWORD=replace-with-a-private-database-password
 CAPTION_MODEL=qwen3-vl:8b-instruct
+CLAP_DEVICE=auto
 LUNAVISIA_API_URL=http://luna-visia-mcp:8000
 LUNAVIBIA_PUBLIC_BASE_URL=https://vibia.example.com
 LUNAVIBIA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
@@ -45,3 +46,24 @@ docker compose up -d
 - UI: <http://127.0.0.1:18506>
 - Service health: <http://127.0.0.1:18005/health>
 - MCP endpoint: <http://127.0.0.1:18005/mcp>
+
+### GPU listening (optional)
+
+A GPU is not required: without one, CLAP runs on the CPU, and a track takes about
+0.6 s longer to hear. With an NVIDIA GPU, the `mcp` service is given it (`gpus: all` in
+`docker-compose.yaml`) and CLAP runs there. On an RTX 5070, hearing a 45-second track
+takes about 0.3 s instead of 0.9 s (preparing the clips stays on the CPU either way),
+using about 0.85 GB of GPU memory beside Ollama's model. Search embeds only a short text, which is quick either way.
+
+- **No NVIDIA GPU:** remove `gpus: all` from the `mcp` service, or Docker refuses to
+  start it. Nothing else changes.
+- **`CLAP_DEVICE`:** `auto` (the default) uses a CUDA GPU when one is visible and the
+  CPU otherwise; `cuda` or `cpu` force one. `cpu` keeps CLAP off a GPU you want to
+  leave to Ollama.
+- **Moving between them** needs no re-analysis: CLAP runs in full precision on both, so
+  embeddings made on the GPU match those made on the CPU.
+
+CLAP keeps its place on the GPU. Luna Lexia's Docling reads a document on the CPU
+whenever the GPU has less than 2 GB free, and releases its working memory after every
+document. If a CLAP call still finds the GPU full, it tries twice more, 1 s and then 2 s
+later, while Docling finishes its document, then runs that call on the CPU.

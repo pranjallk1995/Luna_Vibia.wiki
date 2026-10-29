@@ -3,7 +3,8 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-111111?logo=ollama&logoColor=white)
 ![PostgreSQL in Luna Sentia](https://img.shields.io/badge/PostgreSQL-in_Luna_Sentia-4169E1?logo=postgresql&logoColor=white)
-![CLAP on CPU](https://img.shields.io/badge/CLAP-on_CPU-FFD21E?logo=huggingface&logoColor=black)
+![CLAP included](https://img.shields.io/badge/CLAP-included-FFD21E?logo=huggingface&logoColor=black)
+![NVIDIA GPU optional](https://img.shields.io/badge/NVIDIA_GPU-optional-76B900?logo=nvidia&logoColor=white)
 ![Status: early](https://img.shields.io/badge/Status-early-D29922)
 
 ## Store, describe, and find music with LLMs
@@ -17,8 +18,9 @@ assistant that generates music stores it here; every track is listened to, measu
 captioned, and tagged locally, and embedded so that a request such as "something for
 evening coffee" finds the tracks that sound right, even when no stored word matches.
 The listening is done by [CLAP](https://huggingface.co/laion/clap-htsat-unfused)
-(`laion/clap-htsat-unfused`), a model that puts music and text in one embedding space;
-it runs on the CPU inside Vibia, so only the captions use Luna Sentia's model.
+(`laion/clap-htsat-unfused`), a model that puts music and text in one embedding space.
+It ships inside Vibia's image, so there is nothing to install. It uses an NVIDIA GPU
+when there is one and the CPU otherwise; Luna Sentia's model writes only the captions.
 Cover art comes from Luna Visia.
 
 <p align="center">
