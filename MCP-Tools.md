@@ -49,10 +49,11 @@ example after `wsl --shutdown`).
 
 ### Add and change
 
-- `upload_track` - add MP3, WAV, FLAC, OGG/Opus, or M4A from a chat attachment (`file`), `track_url`, or `content_base64`, with optional `title`, `artist`, and generator `notes`, and a Visia `cover_url` (the audio placeholder when omitted). Names are corrected and deduplicated like Visia's.
+- `upload_track` - add MP3, WAV, FLAC, OGG/Opus, or M4A from a chat attachment (`file`), `track_url`, or `content_base64`, with optional `title`, `artist`, and generator `notes`, and cover art: a generated image as `cover_file`, `cover_url`, or `cover_content_base64` (stored in Luna Visia), or an existing Visia `cover_url`. Without one, the track gets the audio placeholder. Names are corrected and deduplicated like Visia's.
 - `create_upload_link` - a single-use HTTPS link to POST a local file to (up to 200 MiB).
 - `modify_track` - replace a track's audio; title, artist, notes, and cover are kept.
 - `set_track_cover` - set the cover to a Luna Visia image, or to the audio placeholder when none fits.
+- `update_track_cover` - store generated or attached cover art in Luna Visia and set it as the cover in one call.
 - `update_track_metadata` / `update_tracks_metadata` - edit captions and tags.
 - `rename_track` / `rename_tracks`, `set_favorite_tracks`, `remove_track`.
 
