@@ -23,7 +23,7 @@ CLAP_DEVICE=auto
 LUNAVISIA_API_URL=http://luna-visia-mcp:8000
 LUNAVIBIA_PUBLIC_BASE_URL=https://vibia.example.com
 LUNAVIBIA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
-LUNAVIBIA_ALLOWED_EMAILS=you@example.com
+LUNAVIBIA_ALLOWED_EMAILS=*
 MCP_PUBLIC_URL=https://vibia-mcp.example.com
 PULSE_SOCKET=/mnt/wslg/PulseServer
 LUNAVIBIA_SPEAKER_HELPER_URL=http://host.docker.internal:18007
@@ -45,7 +45,7 @@ docker compose up -d
 
 - UI: <http://127.0.0.1:18506>
 - Service health: <http://127.0.0.1:18005/health>
-- MCP endpoint: <http://127.0.0.1:18005/mcp>
+- MCP endpoint: <http://127.0.0.1:18005/mcp> (clients sign in; see Connecting an MCP client)
 
 ### GPU listening (optional)
 
