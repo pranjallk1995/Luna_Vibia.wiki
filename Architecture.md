@@ -88,6 +88,15 @@ all carries on to the next track and round to the first. Rows move up and down, 
 out, or play from that track, and **Add tracks** picks from the library by name or tag.
 On the host's speakers, `play_playlist` takes `shuffle` and `loop`.
 
+The player belongs to the page, not the tab: it sits above every tab, stuck to the top,
+and keeps playing while you browse. Closing a track view while its song plays hands the
+song to the same player, which carries on from that second with the tracks after it.
+Hidden tracks stop instead. Starting a song in a track view stops the page's player, so
+two never play at once. One **volume** slider, remembered between visits, sets both the
+page's player and the track view. The owner also gets a slider and mute button for the
+host speakers, beside the line that says what is playing on them; it changes that
+speaker's own volume, as `set_volume` does, and nobody else can use it.
+
 ## Hidden tracks
 
 Hidden tracks are never reachable through MCP tools or playlists. In the web UI they
