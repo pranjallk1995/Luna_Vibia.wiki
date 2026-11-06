@@ -68,7 +68,7 @@ example after `wsl --shutdown`).
 - `set_track_cover` - set the cover to a Luna Visia image, or to the audio placeholder when none fits.
 - `update_track_cover` - store generated or attached cover art in Luna Visia and set it as the cover in one call.
 - `update_track_metadata` / `update_tracks_metadata` - edit captions and tags.
-- `rename_track` / `rename_tracks`, `set_favorite_tracks`, `remove_track`.
+- `rename_track` / `rename_tracks`, `set_favorite_tracks`, `remove_track` / `remove_tracks` (up to 100 at once, each reported on its own).
 
 ### Metadata and library
 

@@ -62,6 +62,17 @@ fit minus how much they sound like the tracks already picked, until the requeste
 length is filled. With too little fitting music it returns a shorter playlist and says
 to loop it. Nothing is saved until it is passed to `create_playlist`.
 
+## Selecting many tracks
+
+**Select** in the web UI picks many tracks across pages and searches: click, shift-click
+a range, or **Select all**. A bar then favorites, unfavorites, hides, restores, or deletes
+them together, or edits them together: add and remove tags, find and replace text in
+descriptions, or give them all one description. Tracks that could not be changed are
+reported and stay selected. These requests send at most 100 tracks each to
+`POST /api/tracks/delete`, `/api/tracks/metadata`, `/api/hidden/delete`, and
+`/api/hidden/tracks/metadata`, each track applied on its own, with per-track errors under
+`failed`.
+
 ## Playlists
 
 Playlists are saved, named, ordered lists of tracks, in the **Playlists** tab and through
