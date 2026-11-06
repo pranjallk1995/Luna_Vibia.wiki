@@ -60,7 +60,29 @@ title, artist, and tags (75% meaning, 25% words; `SEMANTIC_WEIGHT` in
 drops those well below the best one, then picks tracks one at a time by how well they
 fit minus how much they sound like the tracks already picked, until the requested
 length is filled. With too little fitting music it returns a shorter playlist and says
-to loop it.
+to loop it. Nothing is saved until it is passed to `create_playlist`.
+
+## Playlists
+
+Playlists are saved, named, ordered lists of tracks, in the **Playlists** tab and through
+the playlist tools below. They hold tracks by `track_id`, so renaming a track keeps it in
+place and deleting one takes it out. A hidden track drops out of every playlist while
+hidden and comes back at the end when it is shown again. Names are unique whatever their
+case.
+
+The tab plays a playlist in the browser. **Shuffle** plays it in a random order without
+changing the saved order, and **Repeat** cycles off, all (start again after the last
+track), and one (play the current track again). The track view has the same Repeat:
+all carries on to the next track and round to the first. Rows move up and down, come
+out, or play from that track, and **Add tracks** picks from the library by name or tag.
+On the host's speakers, `play_playlist` takes `shuffle` and `loop`.
+
+## Hidden tracks
+
+Hidden tracks are never reachable through MCP tools or playlists. In the web UI they
+wait for your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin):
+it unlocks them until you leave the tab or stay idle for 10 minutes, and while they are
+locked their files and covers are refused too.
 
 ## Cover art from Luna Visia
 
@@ -84,7 +106,9 @@ placeholder. Visia must be running for covers to be set or shown.
 caption and tags, title, artist, generator notes, format, duration, sample rate,
 channels, bitrate, tempo, key, energy, `cover_url`, the CLAP `embedding` (pgvector, HNSW
 cosine index), a weighted full-text `search_vector`, and the hidden, favorite, and
-public-URL fields. `vault_security` and `vault_config` are as in Luna Visia.
+public-URL fields. `playlists` holds each playlist's name and description, and
+`playlist_tracks` its tracks by `track_id` and position. `vault_security` and
+`vault_config` are as in Luna Visia.
 
 ## Users and separate storage
 

@@ -11,6 +11,15 @@
 - `list_tracks` - visible tracks newest first, with captions, facts, `cover_url`, and playable `public_url`.
 - `get_track_url` - the playable public URL of one track.
 
+### Playlists
+
+- `list_playlists` / `get_playlist` - the saved playlists, and one playlist's tracks in order.
+- `create_playlist` - save a playlist, optionally with tracks (for example from `suggest_playlist`).
+- `update_playlist` / `delete_playlist` - rename it or change its description, or delete it; its tracks stay in the library.
+- `add_tracks_to_playlist` / `remove_tracks_from_playlist` - add tracks at a position or at the end, or take them out.
+- `reorder_playlist` / `move_playlist_track` - put every track in a new order, or move one track to a position.
+- `play_playlist` - play it on the host's speakers, in order or with `shuffle`, optionally looped; the saved order stays.
+
 ### Play on the host's speakers
 
 - `play_tracks` - play tracks out loud, in order and optionally looped, on a speaker of the machine running Vibia. With several speakers connected and none named, nothing plays: it returns `choose_speaker` and the options so the LLM asks which one.
