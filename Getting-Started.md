@@ -47,6 +47,17 @@ docker compose up -d
 - Service health: <http://127.0.0.1:18005/health>
 - MCP endpoint: <http://127.0.0.1:18005/mcp> (clients sign in; see Connecting an MCP client)
 
+### Caption model
+
+`CAPTION_MODEL` (`qwen3-vl:8b-instruct`, the model Visia and Lexia use) must be listed
+in Sentia's `SENTIA_MODELS`. It never hears the audio: it writes the caption and tags
+from what CLAP heard and the measurements. Before changing it, compare the new model
+with the current one on the whole library: [`model_evaluations/`](https://github.com/pranjallk1995/Luna_Vibia/blob/main/model_evaluations/README.md)
+captions every stored track with both from the same evidence, without writing to the
+database, and scores how well each caption matches the track's sound in CLAP's space,
+how many tags the evidence supports, failures and time. The full list of checks is in
+Sentia's [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+
 ### GPU listening (optional)
 
 A GPU is not required: without one, CLAP runs on the CPU, and a track takes about

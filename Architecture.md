@@ -130,10 +130,20 @@ public-URL fields. `playlists` holds each playlist's name and description, and
 `playlist_tracks` its tracks by `track_id` and position. `vault_security` and
 `vault_config` are as in Luna Visia.
 
+## Models
+
+| Part | Model | Where it runs | Before changing it |
+| --- | --- | --- | --- |
+| Captions and tags | `CAPTION_MODEL` (default `qwen3-vl:8b-instruct`, text only), 16k context | Sentia's Ollama, on the GPU | Compare it on every stored track with [`model_evaluations/`](https://github.com/pranjallk1995/Luna_Vibia/blob/main/model_evaluations/README.md); afterwards `backfill_metadata` re-captions tracks made by another model |
+| Listening and search | CLAP (`laion/clap-htsat-unfused`, `CLAP_MODEL` in `mcp/app/core/config.py`) | Here, on the GPU when there is one (`CLAP_DEVICE`), in its own process | Pinned in the image; a new CLAP needs every track heard again, and the caption evaluation scores with it, so compare captions before and after by hand |
+
+`CAPTION_MODEL` must be in Sentia's `SENTIA_MODELS`; Sentia's
+[Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model) lists every check to run first.
+
 ## The model outside Ollama
 
 Besides the models it calls through Ollama, Luna Vibia runs one of its own, inside its
-backend: CLAP (`laion/clap-htsat-unfused`), which hears each track and turns it, and every search, into an embedding, with mood hints for the caption model. It runs on the GPU when there is one, with a CPU copy as a last resort.
+backend: CLAP (`laion/clap-htsat-unfused`), which hears each track and turns it, and every search, into an embedding, with mood hints for the caption model. It runs on the GPU when there is one, with a CPU copy as a last resort, in its own process, which exits after `GPU_MODEL_IDLE_SECONDS` (120) unused so the GPU is fully free again for Luna Sentia's resident chat model.
 
 Its calls never pass through [Luna Sentia's model monitor](https://github.com/pranjallk1995/Luna_Sentia#model-monitor), so the app counts them itself: whether the model is
 loaded and on which device, its calls, failures, and busy time since the app started,
