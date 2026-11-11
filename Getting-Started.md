@@ -14,7 +14,13 @@ docker compose run --rm postgres-init   # creates the lunavibia role and databas
 To start Sentia and every Luna app together, use `../luna.sh start`; see the
 [Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
-Create a private `.env` from `.env.example`:
+> **On one machine, no `.env` is needed.** Every password and token has a localhost default
+> (`lunavibia-dev`, `lunavibia-dev-token-for-localhost-only`), and with no allowlist only Sentia's
+> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
+> Set your own values, as below, before reaching Vibia through a tunnel: `luna.sh` refuses a
+> public address that still uses a default.
+
+For a tunnel, create a private `.env` from `.env.example`:
 
 ```dotenv
 POSTGRES_PASSWORD=replace-with-a-private-database-password
@@ -24,11 +30,11 @@ LUNAVISIA_API_URL=http://luna-visia-mcp:8000
 LUNAVIBIA_PUBLIC_BASE_URL=
 LUNAVIBIA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
 LUNAVIBIA_ALLOWED_EMAILS=*
-MCP_PUBLIC_URL=http://localhost:18005
+MCP_PUBLIC_URL=http://localhost:18003
 PULSE_SOCKET=/mnt/wslg/PulseServer
 LUNAVIBIA_SPEAKER_HELPER_URL=http://host.docker.internal:18007
 LUNAVIBIA_PLACEHOLDER_COVER_ID=
-LUNA_SSO_URL=http://localhost:19090
+LUNA_SSO_URL=http://localhost:19001
 LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
 ```
 
@@ -36,7 +42,7 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   one with `openssl rand -hex 32`.
 - `LUNAVIBIA_PUBLIC_BASE_URL` is the HTTPS origin of playable track URLs
   (`.../api/public/tracks/<track-id>`), such as `https://vibia.example.com` routed to
-  `127.0.0.1:18005`; leave it blank without a tunnel. With a tunnel, `MCP_PUBLIC_URL` and
+  `127.0.0.1:18003`; leave it blank without a tunnel. With a tunnel, `MCP_PUBLIC_URL` and
   `LUNA_SSO_URL` change to their public HTTPS addresses too.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
   [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on).
@@ -45,9 +51,9 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
 docker compose up -d
 ```
 
-- UI: <http://127.0.0.1:18506>
-- Service health: <http://127.0.0.1:18005/health>
-- MCP endpoint: <http://127.0.0.1:18005/mcp> (clients sign in; see Connecting an MCP client)
+- UI: <http://127.0.0.1:18504>
+- Service health: <http://127.0.0.1:18003/health>
+- MCP endpoint: <http://127.0.0.1:18003/mcp> (clients sign in; see Connecting an MCP client)
 
 ### Caption model
 
