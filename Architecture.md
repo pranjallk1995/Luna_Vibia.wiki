@@ -36,7 +36,7 @@ plays, which Lumia's lights follow.
 | Component | Technology | Purpose |
 | --- | --- | --- |
 | UI (`luna-vibia-ui`, `:18504`) | React + TypeScript (Vite), served by a Starlette gateway | Gallery and list views, track dialog with player, 4.5:3 cover, and inline editing |
-| MCP (`luna-vibia-mcp`, `:18003`) | FastMCP + REST, LangGraph | Upload, analysis, search, playlists, covers; the UI calls it with a bearer token |
+| MCP (`luna-vibia-mcp`, `:18004`) | FastMCP + REST, LangGraph | Upload, analysis, search, playlists, covers; the UI calls it with a bearer token |
 | Listening | CLAP (GPU or CPU), librosa, ffprobe | Embedding, matched moods and instruments, tempo, key, energy |
 | Captions | Sentia's Ollama (`CAPTION_MODEL`, text only) | Caption and tags from what CLAP heard and the measurements |
 | Storage | Sentia's PostgreSQL (`lunavibia`, pgvector) and a track volume | Metadata, embeddings, full-text index; the audio files |
