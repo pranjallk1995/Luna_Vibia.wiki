@@ -77,3 +77,4 @@ example after `wsl --shutdown`).
 - `download_tracks` - a 24-hour ZIP link to the original files.
 - `backfill_metadata` - analyze files missing current metadata.
 - `set_public_base_url` - change the public origin and regenerate every track URL.
+- `set_starter_tracks` - owner only: choose the tracks everyone starts with; hidden tracks and favorites are never included.
