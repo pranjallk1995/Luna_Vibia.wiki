@@ -9,9 +9,8 @@
 
 | Model | Served by | Used by | Before changing it |
 | --- | --- | --- | --- |
-| `qwen3-vl:8b-instruct` | Ollama | Lexia (`DOCUMENT_MODEL`), Visia (`VISION_MODEL`), Vibia (`CAPTION_MODEL`), Fiora (`OLLAMA_MODEL`) | `model_checks/check_model.py`, then Lexia's, Visia's and Vibia's `model_evaluations/` |
+| `huihui_ai/qwen3-vl-abliterated:8b-instruct` (Qwen3-VL 8B, uncensored) | Ollama, at 16k context for every app; in Socia's chat model's place while Luna looks at a photo | Lexia (`DOCUMENT_MODEL`), Visia (`VISION_MODEL`), Vibia (`CAPTION_MODEL`), Fiora (`OLLAMA_MODEL`), Socia's photo replies (`LUNASOCIA_VISION_MODEL`) | `model_checks/check_model.py`, then Lexia's, Visia's and Vibia's `model_evaluations/` and Socia's cat game |
 | `huihui_ai/qwen3-abliterated:8b` (Qwen3 8B, uncensored) | Ollama, resident at `SENTIA_RESIDENT_CONTEXT` | Socia's chat (`LUNASOCIA_CHAT_MODEL`) | `model_checks/check_model.py --context 8192`, then Socia's `model_evaluations/` |
-| `huihui_ai/qwen3-vl-abliterated:8b-instruct` (Qwen3-VL 8B, uncensored) | Ollama, in the chat model's place while Luna looks at a photo | Socia's photo replies (`LUNASOCIA_VISION_MODEL`) | Socia's cat game, then a few photos by hand |
 | `qwen3-embedding:0.6b` | Ollama | Lexia's semantic search (`EMBEDDING_MODEL`) | Re-embed with Lexia's `reindex_semantic_search` |
 | Qwen-Image 2.1 Turbo | ComfyUI | Socia's pictures of Luna | A few pictures by hand |
 | SigLIP 2 (`google/siglip2-base-patch16-224`) | Visia itself, GPU only | Visia's meaning search | Pinned in Visia's image; `backfill_metadata` re-embeds |
@@ -158,7 +157,7 @@ and public-URL fields. `starter_received` records which of the owner's starter t
 
 | Part | Model | Where it runs | Before changing it |
 | --- | --- | --- | --- |
-| Captions and tags | `CAPTION_MODEL` (default `qwen3-vl:8b-instruct`, text only), 16k context | Sentia's Ollama, on the GPU | Compare it on every stored track with [`model_evaluations/`](https://github.com/pranjallk1995/Luna_Vibia/blob/main/model_evaluations/README.md); afterwards `backfill_metadata` re-captions tracks made by another model |
+| Captions and tags | `CAPTION_MODEL` (default `huihui_ai/qwen3-vl-abliterated:8b-instruct`, text only), 16k context | Sentia's Ollama, on the GPU | Compare it on every stored track with [`model_evaluations/`](https://github.com/pranjallk1995/Luna_Vibia/blob/main/model_evaluations/README.md); afterwards `backfill_metadata` re-captions tracks made by another model |
 | Listening and search | CLAP (`laion/clap-htsat-unfused`, `CLAP_MODEL` in `mcp/app/core/config.py`) | Here, on the GPU when there is one (`CLAP_DEVICE`), in its own process | Pinned in the image; a new CLAP needs every track heard again, and the caption evaluation scores with it, so compare captions before and after by hand |
 
 `CAPTION_MODEL` must be in Sentia's `SENTIA_MODELS`; Sentia's

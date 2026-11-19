@@ -50,7 +50,7 @@ For a tunnel, create a private `.env` from `.env.example`:
 
 ```dotenv
 POSTGRES_PASSWORD=replace-with-a-private-database-password
-CAPTION_MODEL=qwen3-vl:8b-instruct
+CAPTION_MODEL=huihui_ai/qwen3-vl-abliterated:8b-instruct
 CLAP_DEVICE=auto
 LUNAVISIA_API_URL=http://luna-visia-mcp:8000
 LUNAVIBIA_PUBLIC_BASE_URL=
@@ -83,7 +83,7 @@ docker compose up -d
 
 ### Caption model
 
-`CAPTION_MODEL` (`qwen3-vl:8b-instruct`, the model Visia and Lexia use) must be listed
+`CAPTION_MODEL` (`huihui_ai/qwen3-vl-abliterated:8b-instruct`, the model Visia, Lexia, Fiora and Luna Socia's photos use) must be listed
 in Sentia's `SENTIA_MODELS`. It never hears the audio: it writes the caption and tags
 from what CLAP heard and the measurements. Before changing it, compare the new model
 with the current one on the whole library: [`model_evaluations/`](https://github.com/pranjallk1995/Luna_Vibia/blob/main/model_evaluations/README.md)
