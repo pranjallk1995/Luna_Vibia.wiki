@@ -28,7 +28,8 @@ the GPU and keeps Socia's chat model resident, to its Ollama. Socia's pictures c
 Sentia's image service (Qwen-Image 2.1 with diffusers), which takes turns with Ollama on the GPU. Visia's SigLIP 2, Vibia's CLAP
 and Lexia's Docling run inside those apps instead, each in a process that exits when idle.
 Orange lines are Visia image URLs that other apps use: food images for Vita, room images
-for Lumia, and cover art for Vibia. Grey dashed lines are planned: links into Fiora (tax
+for Lumia, and cover art for Vibia. The rose line is lab reports: Vita reads the health reports Lexia stores,
+with their results and PDFs, for its Health reports page. Grey dashed lines are planned: links into Fiora (tax
 details from Lexia, transaction image and icon URLs from Visia). Luna Unia is the one home
 for the other apps, on port 42069: it checks which Luna stacks are running and opens each
 one with the shared sign-in. The purple line is the mood and beats of the track Vibia
@@ -127,6 +128,8 @@ it unlocks them until you leave the tab or stay idle for 10 minutes, and while t
 locked their files and covers are refused too.
 
 ## Cover art from Luna Visia
+
+On the page, a track that still shows the placeholder has an **Add cover** button on its art, and every track's dialog has **Upload cover**. Choose a picture and Vibia fits it to 3:2, stores it in Luna Visia (tagged `cover art`, `luna vibia`, and the track's name), and sets it as the cover. Storing waits while Visia captions it.
 
 When a model generates a song for Vibia, it also generates cover art and passes both to `upload_track` in one call: the audio as `file` and the art as `cover_file` (or as an image URL in `cover_url`, or `cover_content_base64`). The server's MCP instructions and the tool's description both ask for this. The track is saved first, and then the art is stored in Luna Visia and set as its cover. If the art cannot be stored, the track stays saved with the placeholder and the result's `cover_error` says to retry with `update_track_cover`. If the upload is retried and comes back as a duplicate that still has the placeholder, the new art is applied to it. Uploads through `create_upload_link` return a `cover_hint` asking for the art.
 
