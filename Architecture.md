@@ -131,16 +131,22 @@ locked their files and covers are refused too.
 
 On the page, a track that still shows the placeholder has an **Add cover** button on its art, and every track's dialog has **Upload cover**. Choose a picture and Vibia fits it to 3:2, stores it in Luna Visia (tagged `cover art`, `luna vibia`, and the track's name), and sets it as the cover. Storing waits while Visia captions it.
 
-When a model generates a song for Vibia, it also generates cover art and passes both to `upload_track` in one call: the audio as `file` and the art as `cover_file` (or as an image URL in `cover_url`, or `cover_content_base64`). The server's MCP instructions and the tool's description both ask for this. The track is saved first, and then the art is stored in Luna Visia and set as its cover. If the art cannot be stored, the track stays saved with the placeholder and the result's `cover_error` says to retry with `update_track_cover`. If the upload is retried and comes back as a duplicate that still has the placeholder, the new art is applied to it. Uploads through `create_upload_link` return a `cover_hint` asking for the art.
+When a model generates a song for Vibia, it uploads the song first and generates cover art afterwards: it calls `upload_track` as soon as the music exists, then passes the art to `update_track_cover`. The server's MCP instructions, the tool's description, and the upload's `cover_hint` all ask for this order, because generating an image can end the model's turn. If that happens, the song is already saved with the placeholder, and asking the model to continue sets the cover. An upload retried as a duplicate that still has the placeholder asks for the art again.
 
-To generate cover art, ask in chat (for example "make a cover for Midnight_Cafe"). A model that can generate images creates one and passes it to `update_track_cover`. Luna Vibia sends it to Luna Visia, which stores, captions, and tags it (`cover art`, `luna vibia`, the track's name), then sets Visia's stable public URL as the cover. If Visia cannot store the image, the cover stays as it was. A retried call with the same image returns the stored copy instead of a duplicate. Uploads without a cover get a `cover_hint` that asks for generated art. Storing covers needs `LUNAVISIA_COMPANION_TOKEN`, set to the same value here and in Luna Visia.
+Art the model already has can go in the upload itself, as `cover_file`, `cover_url`, or `cover_content_base64`. If it cannot be stored, the track stays saved with the placeholder and the result's `cover_error` says to retry with `update_track_cover`. Uploads through `create_upload_link` also return a `cover_hint`.
+
+Models copy a music link by retyping it, which can garble a long signed link. Vibia rejects a Google Storage link whose signature is malformed before downloading it, and when a host refuses a link, the error tells the model to copy it again rather than generate the music again. Signed links are left out of errors and logs, which name each tool called and any failed upload.
+
+To generate cover art, ask in chat (for example "make a cover for Midnight_Cafe"). A model that can generate images creates one, with the song's title written clearly on it, and passes it to `update_track_cover`. Every cover shows its song's title: the server's instructions, the tool descriptions, and the `cover_hint` (which names the title) all ask for it. Luna Vibia sends it to Luna Visia, which stores, captions, and tags it (`cover art`, `luna vibia`, the track's name), then sets Visia's stable public URL as the cover. If Visia cannot store the image, the cover stays as it was. A retried call with the same image returns the stored copy instead of a duplicate. Uploads without a cover get a `cover_hint` that asks for generated art. Storing covers needs `LUNAVISIA_COMPANION_TOKEN`, set to the same value here and in Luna Visia.
 
 A track's cover is an image stored in Luna Visia. `set_track_cover` (or **Cover art**
 in a track's dialog) accepts only Visia's immutable image-ID URLs
 (`.../api/public/images/<image-id>`), checks that the image exists and is visible in
-Visia, and stores Visia's canonical public URL. The model always searches Visia for an image that suits
-the track before uploading and passes it to `upload_track` as `cover_url`; when none
-fits, it omits the URL and the track gets the Luna Vibia audio placeholder, an image stored in Visia itself (set its image ID
+Visia, tags it `luna vibia` and `cover art` there, and stores Visia's canonical public URL.
+Every Visia image Vibia uses, the placeholder included, carries those tags, so
+`search_images(tags=["luna vibia"])` in Visia lists every cover. An image Luna Vita uses
+(tagged `luna vita`) is refused, since food photos never show a track's title. A linked
+image must already show the track's title; when there is none, it omits the URL and the track gets the Luna Vibia audio placeholder, an image stored in Visia itself (set its image ID
 with `LUNAVIBIA_PLACEHOLDER_COVER_ID`; while that is blank the cover stays empty). The UI
 fetches covers from Visia over `luna_sentia_network`; tracks without one show a generated
 placeholder. Visia must be running for covers to be set or shown.
@@ -235,8 +241,8 @@ erDiagram
 `track_metadata` holds one row per track: name, immutable `track_id`, size and SHA-256,
 caption and tags, title, artist, generator notes, format, duration, sample rate,
 channels, bitrate, tempo, key, energy, `cover_url`, the CLAP `embedding` (pgvector, HNSW
-cosine index), a weighted full-text `search_vector`, and the hidden, favorite, starter,
-and public-URL fields. `starter_received` records which of the owner's starter tracks a person has been given. `playlists` holds each playlist's name and description, and
+cosine index), an optional similarity `showcase_rank`, a weighted full-text `search_vector`, and the hidden, favorite,
+starter, and public-URL fields. `starter_received` records which of the owner's starter tracks a person has been given. `playlists` holds each playlist's name and description, and
 `playlist_tracks` its tracks by `track_id` and position. `vault_security` and
 `vault_config` are as in Luna Visia.
 
@@ -286,3 +292,24 @@ Everyone starts with the tracks the owner has chosen, as their own copy in their
 The owner chooses with the `set_starter_tracks` MCP tool. Everyone gets chosen tracks straight away, including people who joined earlier. Luna Visia's starter images work the same way.
 
 In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
+
+### Starter pack
+
+A fresh install begins with 24 AI-generated instrumentals, from café jazz and lo-fi to ambient, horror and workout tracks, each with its cover art. On its first start, Vibia downloads them from this repository's [`starter-pack-v1` release](https://github.com/pranjallk1995/Luna_Vibia/releases/tag/starter-pack-v1) (about 120 MB) and adds them to the owner's library as starter tracks, so everyone who signs in gets them too. They arrive with their captions, tags, credits, tempo, key and CLAP embeddings, so search, similarity order and suggested playlists work at once, without listening to each one.
+
+- Each cover is stored in this install's Luna Visia. Visia's own starter pack holds the same covers, and Visia answers identical bytes with the image it has, so none is stored twice. Storing covers needs `LUNAVISIA_COMPANION_TOKEN`, which has a localhost default; without it, the tracks load without covers.
+- It loads once. An install that already had tracks when it first started with this version never loads it, and neither does one that has loaded it before, even after the tracks are deleted.
+- A download that fails, or a Visia that cannot be reached yet, is tried again, up to ten times a minute apart, then on the next start.
+- Set `LUNAVIBIA_STARTER_PACK_URL` blank in `.env` to start with an empty library, or point it at a pack of your own.
+
+The pack holds the owner's starter tracks and their covers, and it is public, so choose only tracks you are happy for anyone to have. To make one from your own starter tracks:
+
+```bash
+docker compose exec mcp python -m app.services.starter_pack export /data/downloads/luna-vibia-starter-pack.zip
+docker compose cp mcp:/data/downloads/luna-vibia-starter-pack.zip .
+```
+
+The code is in `mcp/app/services/starter_pack.py`.
+
+In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
+

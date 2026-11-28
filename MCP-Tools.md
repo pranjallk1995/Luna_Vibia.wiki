@@ -2,14 +2,16 @@
 
 ### Web UI
 
-- **Web UI:** the **Sort** menu beside the search box orders the library by similarity (the default), newest or oldest, title, artist, length, tempo, or file size; the browser remembers the choice.
 - `get_ui_link` - the link to open this app's web UI, to give the user; they sign in with their Luna account.
+- **Web UI:** the **Sort** menu beside the search box orders the library by similarity (the default), newest or oldest, title, artist, length, tempo, or file size; the browser remembers the choice.
 
 ### Find and play
 
 - `search_tracks` - rank tracks for a description ("upbeat electronic for a run"), with optional tags and length limits.
 - `suggest_playlist` - a looping playlist for a mood or moment, about `minutes` long, without near-duplicates.
-- `list_tracks` - visible tracks newest first, with captions, facts, `cover_url`, and playable `public_url`.
+- **Web UI:** the **Sort** menu beside the search box orders the library by similarity (the default), newest or oldest, title, artist, length, tempo, or file size; the browser remembers the choice.
+- `sort_tracks` - arrange the library: `order="similarity"` saves an order where neighbors sound alike, by the cosine similarity of their CLAP embeddings, and new tracks are slotted in beside their closest match; `order="newest"` clears it.
+- `list_tracks` - visible tracks in the saved order or newest first, with captions, facts, `cover_url`, and playable `public_url`.
 - `get_track_url` - the playable public URL of one track.
 
 ### Playlists
@@ -27,6 +29,7 @@
 - `list_speakers` - the connected speakers (under WSL, Windows' Bluetooth speakers), with the current output marked.
 - `switch_speaker` - move what is playing to another speaker; the current track resumes there at the second it had reached. `play_tracks` with the same queue does the same instead of restarting.
 - `get_volume`, `change_volume`, `set_volume` - the volume (0-100) of the speaker the host plays on now: read it, turn it up or down (`by`, e.g. 10 or -10), or set it and mute or unmute it. Under WSL this is Windows' volume for that output, which a Bluetooth speaker follows, so everything playing on it changes.
+- `repair_audio` / `get_audio_repair_status` - get playback working again when it fails with "Nothing was written into output file": the first starts `host/repair_audio.sh` on the host through the speaker helper, the second reports how it went. Owner only; needs the speaker helper.
 - `get_playback_status` / `stop_playback` - what is playing (with `position_seconds` into the current track, and `track`: its caption, tags, tempo, and key), and stop it.
 
 [Luna Lumia](https://github.com/pranjallk1995/Luna_Lumia) reads the same status from `GET /api/playback?output=0`
@@ -61,9 +64,17 @@ The container reaches it at `LUNAVIBIA_SPEAKER_HELPER_URL`
 reads Windows' devices. Restart Vibia after the host's sound server restarts (for
 example after `wsl --shutdown`).
 
-`luna.sh start` also starts `luna_vibia-speakers-1`, a container that only checks the helper's `/health`
-every 30 seconds, so `docker ps` shows it healthy or unhealthy beside Vibia's own containers. It is not
-waited for, so a stopped helper never holds Vibia up; with `LUNAVIBIA_SPEAKER_HELPER_URL` blank it exits at once.
+If Docker starts Vibia at boot before WSLg has made its socket, Docker creates a directory
+at `/mnt/wslg/PulseServer`, and playback then fails with "Nothing was written into output
+file". Ask the assistant to repair it (`repair_audio`), or run `host/repair_audio.sh` in WSL,
+not PowerShell. It removes that directory if it is empty, restarts WSLg's sound server, and
+recreates the MCP container, and it does nothing when audio already works. Add `--check` to
+only report. After changing `host/`, run `systemctl --user restart luna-vibia-speakers`.
+
+`luna.sh start` also starts `luna_vibia-speakers-1`, a container that only checks the helper's
+`/health` every 30 seconds, so `docker ps` shows whether the helper is up (healthy) or not
+(unhealthy). It is not waited for, so a stopped helper never holds Vibia up; with
+`LUNAVIBIA_SPEAKER_HELPER_URL` blank it exits at once.
 
 ### Add and change
 
@@ -72,6 +83,8 @@ waited for, so a stopped helper never holds Vibia up; with `LUNAVIBIA_SPEAKER_HE
 - `modify_track` - replace a track's audio; title, artist, notes, and cover are kept.
 - `set_track_cover` - set the cover to a Luna Visia image, or to the audio placeholder when none fits.
 - `update_track_cover` - store generated or attached cover art in Luna Visia and set it as the cover in one call.
+- `set_track_covers` - set up to 100 tracks' covers to Luna Visia images, or the placeholder, each entry reported under `updated` or `failed`.
+- `search_track_covers` - find tracks by cover kind (`art`, `placeholder`, `none`), by the Visia image they use, or by words in the name, title, or artist, with each track's title and a count per kind.
 - `update_track_metadata` / `update_tracks_metadata` - edit captions and tags.
 - `rename_track` / `rename_tracks`, `set_favorite_tracks`, `remove_track` / `remove_tracks` (up to 100 at once, each reported on its own).
 
@@ -83,3 +96,4 @@ waited for, so a stopped helper never holds Vibia up; with `LUNAVIBIA_SPEAKER_HE
 - `backfill_metadata` - analyze files missing current metadata.
 - `set_public_base_url` - change the public origin and regenerate every track URL.
 - `set_starter_tracks` - owner only: choose the tracks everyone starts with; hidden tracks and favorites are never included.
+

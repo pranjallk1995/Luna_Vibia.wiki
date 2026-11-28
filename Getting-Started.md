@@ -11,9 +11,9 @@ git clone https://github.com/pranjallk1995/Luna_Vibia.git
 
 `start` pulls the release images, starts Sentia and waits until it is healthy, then starts
 Vibia. Once both are up, it deletes the images their new ones replaced. Open
-<http://localhost:18504> and sign in as Sentia's owner with one click. Playing tracks on the host's speakers also needs the speaker helper; see [Start](#start). To run your
+<http://localhost:18504> and sign in as Sentia's owner with one click. Playing tracks on the host's speakers also needs the speaker helper; see [Start](https://github.com/pranjallk1995/Luna_Vibia/wiki/Getting-Started#start). To run your
 local code instead, use `./Luna_Sentia/luna.sh start --build vibia`. Before giving Vibia a
-public address, set your own secrets as described in [Start](#start). Every option of
+public address, set your own secrets as described in [Start](https://github.com/pranjallk1995/Luna_Vibia/wiki/Getting-Started#start). Every option of
 `luna.sh` is in [Start everything](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
 <p align="center">
@@ -47,13 +47,9 @@ docker compose run --rm postgres-init   # creates the lunavibia role and databas
 To start Sentia and every Luna app together, use `../luna.sh start`; see the
 [Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
-> **On one machine, no `.env` is needed.** Every password and token has a localhost default
-> (`lunavibia-dev`, `lunavibia-dev-token-for-localhost-only`), and with no allowlist only Sentia's
-> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
-> Set your own values, as below, before reaching Vibia through a tunnel: `luna.sh` refuses a
-> public address that still uses a default.
+A fresh clone needs no `.env`: `luna.sh start` runs Vibia with localhost defaults, where only Luna Sentia's owner may use it and the UI-to-backend token is `lunavibia-dev-token-for-localhost-only`. Set your own values before giving it a public (https) address; `luna.sh start` refuses a public app that still uses the default token.
 
-For a tunnel, create a private `.env` from `.env.example`:
+To change them, create a private `.env` from `.env.example`:
 
 ```dotenv
 POSTGRES_PASSWORD=replace-with-a-private-database-password
@@ -119,3 +115,4 @@ CLAP keeps its place on the GPU. Luna Lexia's Docling reads a document on the CP
 whenever the GPU has less than 2 GB free, and releases its working memory after every
 document. If a CLAP call still finds the GPU full, it tries twice more, 1 s and then 2 s
 later, while Docling finishes its document, then runs that call on the CPU.
+

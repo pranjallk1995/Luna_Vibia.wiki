@@ -9,8 +9,8 @@
 
 ## Store, describe, and find music with LLMs
 
-> **Work in progress:** Luna Vibia is a local-first music library under active development. It
-> can already play its tracks on the host's speakers when an LLM asks.
+> Luna Vibia is a local-first music library. It can play its tracks on the host's speakers
+> when an LLM asks.
 
 Luna Vibia is the music counterpart of [Luna Visia](https://github.com/pranjallk1995/Luna_Visia)
 (images) and [Luna Lexia](https://github.com/pranjallk1995/Luna_Lexia) (documents). An
@@ -26,6 +26,9 @@ Cover art comes from Luna Visia.
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Vibia/raw/main/docs/showcase.png" alt="Luna Vibia library playing a looped sleep playlist on an Echo Dot, started from a chat assistant">
 </p>
+
+> **Work in progress:** Luna Vibia is a local-first music library under active development. It
+> can already play its tracks on the host's speakers when an LLM asks.
 
 ## In this wiki
 
