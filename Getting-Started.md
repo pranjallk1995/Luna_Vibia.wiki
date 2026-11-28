@@ -14,7 +14,7 @@ Vibia. Once both are up, it deletes the images their new ones replaced. Open
 <http://localhost:18504> and sign in as Sentia's owner with one click. Playing tracks on the host's speakers also needs the speaker helper; see [Start](https://github.com/pranjallk1995/Luna_Vibia/wiki/Getting-Started#start). To run your
 local code instead, use `./Luna_Sentia/luna.sh start --build vibia`. Before giving Vibia a
 public address, set your own secrets as described in [Start](https://github.com/pranjallk1995/Luna_Vibia/wiki/Getting-Started#start). Every option of
-`luna.sh` is in [Start everything](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+`luna.sh` is in [Start everything](https://github.com/pranjallk1995/Luna_Sentia/wiki/Getting-Started#start-everything).
 
 <p align="center">
   <a href="https://github.com/pranjallk1995/Luna_Sentia/blob/main/assets/luna-sh-demo.mp4"><img src="https://raw.githubusercontent.com/pranjallk1995/Luna_Sentia/main/assets/luna-sh-demo.webp" alt="A terminal running luna.sh: starting Sentia and every app, showing one app's containers, stopping and starting Lumia alone, listing every app's containers, then watching Lumia while a saved file syncs and restarts its UI" width="900"></a>
@@ -45,7 +45,7 @@ docker compose run --rm postgres-init   # creates the lunavibia role and databas
 
 `LUNAVIBIA_DB_PASSWORD` in Sentia's `.env` must equal `POSTGRES_PASSWORD` in Vibia's.
 To start Sentia and every Luna app together, use `../luna.sh start`; see the
-[Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+[Sentia README](https://github.com/pranjallk1995/Luna_Sentia/wiki/Getting-Started#start-everything).
 
 A fresh clone needs no `.env`: `luna.sh start` runs Vibia with localhost defaults, where only Luna Sentia's owner may use it and the UI-to-backend token is `lunavibia-dev-token-for-localhost-only`. Set your own values before giving it a public (https) address; `luna.sh start` refuses a public app that still uses the default token.
 
@@ -74,7 +74,7 @@ LUNA_SSO_INTERNAL_URL=http://luna-sentia-auth:8000
   `127.0.0.1:18004`; leave it blank without a tunnel. With a tunnel, `MCP_PUBLIC_URL` and
   `LUNA_SSO_URL` change to their public HTTPS addresses too.
 - Sign-in goes through Luna Sentia's single sign-on, as in every Luna app; see
-  [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on).
+  [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#single-sign-on).
 
 ```sh
 docker compose up -d
@@ -93,7 +93,7 @@ with the current one on the whole library: [`model_evaluations/`](https://github
 captions every stored track with both from the same evidence, without writing to the
 database, and scores how well each caption matches the track's sound in CLAP's space,
 how many tags the evidence supports, failures and time. The full list of checks is in
-Sentia's [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+Sentia's [Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model).
 
 ### GPU listening (optional)
 

@@ -5,7 +5,7 @@
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Vibia/raw/main/docs/luna-ecosystem.svg)
 
 <!-- luna-models:start -->
-**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model).
 
 | Model | Served by | Used by | Before changing it |
 | --- | --- | --- | --- |
@@ -123,7 +123,7 @@ speaker's own volume, as `set_volume` does, and nobody else can use it.
 ## Hidden tracks
 
 Hidden tracks are never reachable through MCP tools or playlists. In the web UI they
-wait for your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin):
+wait for your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#hidden-items-pin):
 it unlocks them until you leave the tab or stay idle for 10 minutes, and while they are
 locked their files and covers are refused too.
 
@@ -254,14 +254,14 @@ starter, and public-URL fields. `starter_received` records which of the owner's 
 | Listening and search | CLAP (`laion/clap-htsat-unfused`, `CLAP_MODEL` in `mcp/app/core/config.py`) | Here, on the GPU when there is one (`CLAP_DEVICE`), in its own process | Pinned in the image; a new CLAP needs every track heard again, and the caption evaluation scores with it, so compare captions before and after by hand |
 
 `CAPTION_MODEL` must be in Sentia's `SENTIA_MODELS`; Sentia's
-[Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model) lists every check to run first.
+[Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model) lists every check to run first.
 
 ## The model outside Ollama
 
 Besides the models it calls through Ollama, Luna Vibia runs one of its own, inside its
 backend: CLAP (`laion/clap-htsat-unfused`), which hears each track and turns it, and every search, into an embedding, with mood hints for the caption model. It runs on the GPU when there is one, with a CPU copy as a last resort, in its own process, which exits after `GPU_MODEL_IDLE_SECONDS` (120) unused so the GPU is fully free again for Luna Sentia's resident chat model.
 
-Its calls never pass through [Luna Sentia's model monitor](https://github.com/pranjallk1995/Luna_Sentia#model-monitor), so the app counts them itself: whether the model is
+Its calls never pass through [Luna Sentia's model monitor](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#model-monitor), so the app counts them itself: whether the model is
 loaded and on which device, its calls, failures, and busy time since the app started,
 and the GPU memory this process holds (from torch, since WSL cannot split VRAM by
 process). `GET /api/models` reports them, for the owner only, and the monitor's **Inside
@@ -269,7 +269,7 @@ the apps** card asks every ten seconds.
 
 ## Users and separate storage
 
-Each person signs in with Google and has their own space in Luna Vibia: the schema `u_<id>` in the `lunavibia` database, and the folder `u_<id>` in the `luna_vibia_track_data` volume. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+Each person signs in with Google and has their own space in Luna Vibia: the schema `u_<id>` in the `lunavibia` database, and the folder `u_<id>` in the `luna_vibia_track_data` volume. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#users-and-separate-storage).
 
 ### Connecting an MCP client
 
