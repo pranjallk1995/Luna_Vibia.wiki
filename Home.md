@@ -21,7 +21,7 @@ The listening is done by [CLAP](https://huggingface.co/laion/clap-htsat-unfused)
 (`laion/clap-htsat-unfused`), a model that puts music and text in one embedding space.
 It ships inside Vibia's image, so there is nothing to install. It uses an NVIDIA GPU
 when there is one and the CPU otherwise; Luna Sentia's model writes only the captions.
-Cover art comes from Luna Visia.
+Cover art comes from Luna Visia. **Add cover** offers **Upload a picture** or **Draw it**: Luna Sentia's image model draws it on this machine's GPU, in one to four minutes, in the background, with the song's title on it, and keeps it in Visia (`draw_track_cover` in chat; needs Luna Sentia 2.3.0 or later).
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Vibia/raw/main/docs/showcase.png" alt="Luna Vibia library playing a looped sleep playlist on an Echo Dot, started from a chat assistant">

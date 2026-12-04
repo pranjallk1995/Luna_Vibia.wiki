@@ -83,6 +83,7 @@ only report. After changing `host/`, run `systemctl --user restart luna-vibia-sp
 - `modify_track` - replace a track's audio; title, artist, notes, and cover are kept.
 - `set_track_cover` - set the cover to a Luna Visia image, or to the audio placeholder when none fits.
 - `update_track_cover` - store generated or attached cover art in Luna Visia and set it as the cover in one call.
+- `draw_track_cover` - have Luna Sentia's image model draw a cover with the song's title on this machine, fitting its caption and tags, with optional `details`; it is stored and set like `update_track_cover`. `get_track_cover_drawing` says how it is going.
 - `set_track_covers` - set up to 100 tracks' covers to Luna Visia images, or the placeholder, each entry reported under `updated` or `failed`.
 - `search_track_covers` - find tracks by cover kind (`art`, `placeholder`, `none`), by the Visia image they use, or by words in the name, title, or artist, with each track's title and a count per kind.
 - `update_track_metadata` / `update_tracks_metadata` - edit captions and tags.
