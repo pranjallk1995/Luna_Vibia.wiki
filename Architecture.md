@@ -298,9 +298,9 @@ In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts
 
 ### Starter pack
 
-A fresh install begins with 24 AI-generated instrumentals, from café jazz and lo-fi to ambient, horror and workout tracks, each with its cover art. On its first start, Vibia downloads them from this repository's [`starter-pack-v1` release](https://github.com/pranjallk1995/Luna_Vibia/releases/tag/starter-pack-v1) (about 120 MB) and adds them to the owner's library as starter tracks, so everyone who signs in gets them too. They arrive with their captions, tags, credits, tempo, key and CLAP embeddings, so search, similarity order and suggested playlists work at once, without listening to each one.
+A fresh install begins with 25 AI-generated instrumentals, from café jazz and lo-fi to ambient, horror and workout tracks, each with its cover art. On its first start, Vibia downloads them from this repository's [`starter-pack-v2` release](https://github.com/pranjallk1995/Luna_Vibia/releases/tag/starter-pack-v2) (about 120 MB) and adds them to the owner's library as starter tracks, so everyone who signs in gets them too. They arrive with their captions, tags, credits, tempo, key and CLAP embeddings, so search, similarity order and suggested playlists work at once, without listening to each one.
 
-- Each cover is stored in this install's Luna Visia. Visia's own starter pack holds the same covers, and Visia answers identical bytes with the image it has, so none is stored twice. Storing covers needs `LUNAVISIA_COMPANION_TOKEN`, which has a localhost default; without it, the tracks load without covers.
+- Each cover is stored in this install's Luna Visia. Visia answers identical bytes with the image it already has, so none is stored twice. Storing covers needs `LUNAVISIA_COMPANION_TOKEN`, which has a localhost default; without it, the tracks load without covers.
 - It loads once. An install that already had tracks when it first started with this version never loads it, and neither does one that has loaded it before, even after the tracks are deleted.
 - A download that fails, or a Visia that cannot be reached yet, is tried again, up to ten times a minute apart, then on the next start.
 - Set `LUNAVIBIA_STARTER_PACK_URL` blank in `.env` to start with an empty library, or point it at a pack of your own.
